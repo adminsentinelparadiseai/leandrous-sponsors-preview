@@ -7,6 +7,12 @@
 <meta name="description" content="Become a founding sponsor of Quasar, a patent-pending energy technology in development by Leandrous LLC. Help build, test, measure and license the Quasar Residential Prototype.">
 <meta property="og:title" content="Quasar Sponsoring Program | Leandrous">
 <meta property="og:description" content="Help take Quasar to the next stage. Build it. Test it. Measure it. Learn it. Teach it. License it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quasarsponsors.com/">
+<meta property="og:image" content="https://quasarsponsors.com/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://quasarsponsors.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Quasar Sponsoring Program","url":"https://quasarsponsors.com/","publisher":{"@type":"Organization","name":"Leandrous LLC","url":"https://leandrous.com/","email":"CEO@Leandrous.com"}}</script>
 <meta name="theme-color" content="#0a1f4d">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -257,12 +263,24 @@ footer a{color:#c9d6f0}
     <p class="eyebrow">Get involved</p>
     <h2>Become a Quasar sponsor</h2>
     <p>Request the sponsorship prospectus and a confidential introductory conversation with the Leandrous team. Yusuf A. H. Salaam leads the Sponsoring Program.</p>
+    <p class="mail" style="font-size:1.15rem">Email us at <b>CEO@Leandrous.com</b> with the subject “Quasar Sponsoring Program.”</p>
     <div class="btn-row">
-      <a class="btn btn-gold" href="mailto:CEO@Leandrous.com?subject=Quasar%20Sponsoring%20Program">Request the prospectus</a>
+      <button type="button" class="btn btn-gold" id="copyMail" data-mail="CEO@Leandrous.com">Copy email address</button>
+      <a class="btn btn-line" href="mailto:CEO@Leandrous.com?subject=Quasar%20Sponsoring%20Program">Open my email app</a>
     </div>
-    <p class="mail">Email <b>CEO@Leandrous.com</b></p>
+    <p class="mail" id="copyMsg" role="status" aria-live="polite"></p>
   </div>
 </section>
+<script>
+(() => {
+  const b = document.getElementById('copyMail'), m = document.getElementById('copyMsg');
+  b.addEventListener('click', async () => {
+    const addr = b.dataset.mail;
+    try { await navigator.clipboard.writeText(addr); m.textContent = 'Copied ' + addr + '. Paste it into the email account you use for business.'; }
+    catch { m.textContent = 'Please email ' + addr + ' from the account you use for business.'; }
+  });
+})();
+</script>
 </main>
 
 <footer>
